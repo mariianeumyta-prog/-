@@ -1,0 +1,145 @@
+import { GeographyFilters, LibraryFilters, SeasonId } from '../types';
+
+export const UKRAINIAN_ALPHABET = [
+  'А', 'Б', 'В', 'Г', 'Ґ', 'Д', 'Е', 'Є', 'Ж', 'З',
+  'И', 'І', 'Ї', 'Й', 'К', 'Л', 'М', 'Н', 'О', 'П',
+  'Р', 'С', 'Т', 'У', 'Ф', 'Х', 'Ц', 'Ч', 'Ш', 'Щ',
+  'Ю', 'Я',
+];
+
+export const compareUk = (a: string, b: string): number =>
+  a.localeCompare(b, 'uk', { sensitivity: 'base' });
+
+export const getInitialLetter = (text: string): string => {
+  const cleaned = text.trim().replace(/^[«"'„(]+/, '');
+  return cleaned ? cleaned[0].toLocaleUpperCase('uk') : 'А';
+};
+
+export const isInLetterRange = (text: string, from: string, to: string): boolean => {
+  if (!from && !to) return true;
+  const letter = getInitialLetter(text);
+  const start = from || 'А';
+  const end = to || 'Я';
+  const lo = compareUk(start, end) <= 0 ? start : end;
+  const hi = compareUk(start, end) <= 0 ? end : start;
+  return compareUk(letter, lo) >= 0 && compareUk(letter, hi) <= 0;
+};
+
+/**
+ * Blocks Russian email domains per the project concept requirement.
+ */
+const BLOCKED_DOMAINS = [
+  '.ru',
+  '.рф',
+  '.su',
+  '.xn--p1ai',
+  'yandex.',
+  'ya.ru',
+  'mail.ru',
+  'bk.ru',
+  'inbox.ru',
+  'list.ru',
+  'internet.ru',
+  'rambler.ru',
+  'vk.com',
+];
+
+export const validateUserEmail = (email: string): { valid: boolean; error?: string } => {
+  const trimmed = email.trim().toLowerCase();
+  if (!trimmed) {
+    return { valid: false, error: 'Будь ласка, введіть електронну адресу.' };
+  }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(trimmed)) {
+    return { valid: false, error: 'Некоректний формат електронної адреси.' };
+  }
+  const domain = trimmed.split('@')[1] ?? '';
+  const isBlocked = BLOCKED_DOMAINS.some(
+    (blocked) =>
+      domain.endsWith(blocked) ||
+      (blocked.endsWith('.') && domain.includes(blocked))
+  );
+  if (isBlocked) {
+    return {
+      valid: false,
+      error: 'Доступ із російських електронних доменів заборонено.',
+    };
+  }
+  return { valid: true };
+};
+
+export const detectCurrentSeason = (): SeasonId => {
+  const month = new Date().getMonth(); // 0-11
+  if (month === 11 || month === 0 || month === 1) return 'winter';
+  if (month >= 2 && month <= 4) return 'spring';
+  if (month >= 5 && month <= 7) return 'summer';
+  return 'autumn';
+};
+
+export const SEASON_LABELS: Record<SeasonId, string> = {
+  winter: 'Зима',
+  spring: 'Весна',
+  summer: 'Літо',
+  autumn: 'Осінь',
+};
+
+export const buildGoogleShoppingUrl = (isbn: string): string => {
+  const q = encodeURIComponent(`ISBN ${isbn}`);
+  return `https://www.google.com/search?tbm=shop&q=${q}`;
+};
+
+export const buildGoogleSearchUrl = (query: string): string => {
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+};
+
+export const defaultLibraryFilters = (): LibraryFilters => ({
+  alphaMode: 'asc',
+  alphaRangeFrom: 'А',
+  alphaRangeTo: 'Я',
+  yearMode: 'none',
+  exactYear: '',
+  yearFrom: '',
+  yearTo: '',
+  genreMode: 'single',
+  selectedGenre: '',
+  selectedGenres: [],
+  authorMode: 'none',
+  selectedAuthorId: '',
+  publisherFilter: '',
+});
+
+export const defaultGeographyFilters = (): GeographyFilters => ({
+  alphaMode: 'asc',
+  alphaRangeFrom: 'А',
+  alphaRangeTo: 'Я',
+  settlementMode: 'single',
+  selectedSettlement: '',
+  selectedSettlements: [],
+  oblastMode: 'single',
+  selectedOblast: '',
+  selectedOblasts: [],
+  genreMode: 'single',
+  selectedGenre: '',
+  selectedGenres: [],
+  authorMode: 'none',
+  selectedAuthorId: '',
+  infoTypes: [],
+});
+
+export const safeLoadFromStorage = <T>(key: string, fallback: T): T => {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+};
+
+export const safeSaveToStorage = <T>(key: string, value: T): void => {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+};

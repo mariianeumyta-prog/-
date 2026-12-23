@@ -1,0 +1,6 @@
+{
+  "name": "ЛітМапа України",
+  "description": "Інтерактивний літературно-географічний атлас України: карта областей, бібліотека книг, покажчик населених пунктів та літературні локації.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
