@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   SlidersHorizontal,
@@ -14,7 +15,7 @@ import { Book, LibraryFilters, LiteraryData } from '../types';
 import { BookCover } from '../components/EditorialVisuals';
 import {
   UKRAINIAN_ALPHABET,
-  buildGoogleShoppingUrl,
+  buildGoogleIsbnSearchUrl,
   compareUk,
   defaultLibraryFilters,
   isInLetterRange,
@@ -589,32 +590,25 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
   isAdmin,
   onOpenAdminEdit,
 }) => {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 180);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   const author = data.authors.find((a) => a.id === book.authorId);
   const settlement = data.settlements.find((s) => s.id === book.settlementId);
 
   return (
-    <div className="relative z-20 max-w-[1440px] mx-auto px-6 lg:px-10 py-10 min-h-[75vh]">
-      {/* Moving Back Arrow (top-left default -> moves to bottom-left on scroll per PDF spec) */}
-      <motion.button
-        type="button"
-        layout
-        onClick={onBack}
-        aria-label="Повернутися до бібліотеки"
-        title="Повернутися до бібліотеки"
-        className={`inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#111111]/20 dark:border-[#FFFFFF]/20 bg-[#FFFFFF]/95 dark:bg-[#171717]/95 backdrop-blur-md shadow-md hover:bg-[#F6C545] hover:border-[#F6C545] hover:text-[#111111] transition-colors cursor-pointer z-30 ${
-          scrolled ? 'fixed bottom-6 left-6' : 'relative mb-8'
-        }`}
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </motion.button>
+    <div className="relative z-20 max-w-[1440px] mx-auto px-6 lg:px-10 pt-20 pb-10 min-h-[75vh]">
+      {/* Fixed Back Button in top-left corner (remains visible while scrolling) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Повернутися до бібліотеки"
+            title="Повернутися до бібліотеки"
+            className="fixed top-20 left-4 sm:left-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#111111]/20 dark:border-[#FFFFFF]/20 bg-[#FFFFFF]/95 dark:bg-[#171717]/95 backdrop-blur-md shadow-md text-[#111111] dark:text-[#FFFFFF] hover:bg-[#F6C545] hover:border-[#F6C545] hover:text-[#111111] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>,
+          document.body
+        )}
 
       {/* PDF proportions: Left ~35-40% column (cover ~24-25% page width, 300-350px x 450-520px, 1:1.75 ratio) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -697,7 +691,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
 
             <DetailRow label="ISBN книги*">
               <a
-                href={buildGoogleShoppingUrl(book.isbn)}
+                href={buildGoogleIsbnSearchUrl(book.isbn)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-mono-num font-semibold underline decoration-[#F6C545] underline-offset-4 hover:text-[#b8890b] dark:hover:text-[#F6C545]"

@@ -83,13 +83,12 @@ export const SEASON_LABELS: Record<SeasonId, string> = {
   autumn: 'Осінь',
 };
 
-export const buildGoogleShoppingUrl = (isbn: string): string => {
-  const q = encodeURIComponent(`ISBN ${isbn}`);
-  return `https://www.google.com/search?tbm=shop&q=${q}`;
-};
-
 export const buildGoogleSearchUrl = (query: string): string => {
   return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+};
+
+export const buildGoogleIsbnSearchUrl = (isbn: string): string => {
+  return buildGoogleSearchUrl(`ISBN ${isbn}`);
 };
 
 export const defaultLibraryFilters = (): LibraryFilters => ({
