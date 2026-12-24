@@ -626,7 +626,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
           </div>
 
           <dl className="divide-y divide-[#111111]/10 dark:divide-[#FFFFFF]/10 text-base">
-            <DetailRow label="Автор*">
+            <DetailRow label="Автор">
               <button
                 type="button"
                 onClick={() => onFilterByAuthor(book.authorId)}
@@ -636,7 +636,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
               </button>
             </DetailRow>
 
-            <DetailRow label="Рік видання*">
+            <DetailRow label="Рік видання">
               <button
                 type="button"
                 onClick={() => onFilterByYear(book.year)}
@@ -646,7 +646,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
               </button>
             </DetailRow>
 
-            <DetailRow label="Видавництво*">
+            <DetailRow label="Видавництво">
               <button
                 type="button"
                 onClick={() => onFilterByPublisher(book.publisher)}
@@ -660,7 +660,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
               <span className="font-mono-num">{book.pages}</span>
             </DetailRow>
 
-            <DetailRow label="Жанр*">
+            <DetailRow label="Жанр">
               <button
                 type="button"
                 onClick={() => onFilterByGenre(book.genre)}
@@ -670,7 +670,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
               </button>
             </DetailRow>
 
-            <DetailRow label="ISBN книги*">
+            <DetailRow label="ISBN книги">
               <a
                 href={buildGoogleIsbnSearchUrl(book.isbn)}
                 target="_blank"
@@ -682,7 +682,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
               </a>
             </DetailRow>
 
-            <DetailRow label="Населений пункт*">
+            <DetailRow label="Населений пункт">
               {settlement ? (
                 <button
                   type="button"

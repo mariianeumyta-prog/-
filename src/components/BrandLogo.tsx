@@ -29,20 +29,23 @@ export const BrandMark: React.FC<{ className?: string }> = ({ className = 'w-7 h
       strokeWidth="1.5"
       strokeLinecap="round"
     />
-    {/* North pointer (brand yellow) */}
-    <path
-      d="M18 7.5L22.2 18H13.8L18 7.5Z"
-      fill="#F6C545"
-    />
-    {/* South pointer (ink currentColor) */}
-    <path
-      d="M18 28.5L22.2 18H13.8L18 28.5Z"
-      className="stroke-current"
-      strokeWidth="1.4"
-      strokeLinejoin="round"
-    />
-    {/* Center pivot pin */}
-    <circle cx="18" cy="18" r="2.1" className="fill-current" />
+    {/* Compass needles rotated 45° between cardinal directions */}
+    <g transform="rotate(45 18 18)">
+      {/* North pointer (brand yellow) */}
+      <path
+        d="M18 7.5L22.2 18H13.8L18 7.5Z"
+        fill="#F6C545"
+      />
+      {/* South pointer (ink currentColor) */}
+      <path
+        d="M18 28.5L22.2 18H13.8L18 28.5Z"
+        className="stroke-current"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      {/* Center pivot pin */}
+      <circle cx="18" cy="18" r="2.1" className="fill-current" />
+    </g>
   </svg>
 );
 

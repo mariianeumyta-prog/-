@@ -125,7 +125,7 @@ export const BookCover: React.FC<BookCoverProps> = ({
         <span
           style={{ color: palette.sub }}
           className={`font-sans tracking-wide leading-tight ${
-            size === 'detail' ? 'text-sm font-medium' : 'text-[10px] font-medium'
+            size === 'detail' ? 'text-sm font-medium' : 'text-[18px] font-medium'
           }`}
         >
           {authorName}
@@ -137,7 +137,11 @@ export const BookCover: React.FC<BookCoverProps> = ({
       </div>
 
       {/* Main title */}
-      <div className="relative z-10 my-auto pt-3 pb-16">
+      <div
+        className={`relative z-10 my-auto pt-3 ${
+          size === 'detail' ? 'pb-16' : 'pb-6'
+        }`}
+      >
         <h3
           className={`font-display font-bold leading-[1.08] tracking-tight break-words ${
             size === 'detail'
@@ -145,8 +149,8 @@ export const BookCover: React.FC<BookCoverProps> = ({
                 ? 'text-2xl sm:text-3xl'
                 : 'text-3xl sm:text-4xl'
               : title.length > 18
-                ? 'text-sm sm:text-base'
-                : 'text-base sm:text-lg'
+                ? 'text-[22px] sm:text-[24px]'
+                : 'text-[24px] sm:text-[26px]'
           }`}
         >
           {title}
@@ -157,7 +161,7 @@ export const BookCover: React.FC<BookCoverProps> = ({
       <div className="relative z-10 flex items-center justify-between pt-2">
         <span
           style={{ color: palette.sub }}
-          className={`font-mono-num ${size === 'detail' ? 'text-xs' : 'text-[10px]'}`}
+          className={`font-mono-num ${size === 'detail' ? 'text-xs' : 'text-[18px]'}`}
         >
           {year}
         </span>
@@ -268,7 +272,7 @@ export const CityVisual: React.FC<CityVisualProps> = ({
         {(variant === 'odesa' || variant === 'simferopol') && (
           <g stroke={fg} strokeWidth="1.8" fill="none">
             {/* Waves + classical colonnade arch */}
-            <path d="M12 262Q52 248 92 262T172 262T252 262T332 262T392 262" opacity="0.65" />
+            <path d="M12 282Q52 272 92 282T172 282T252 282T332 282T392 282" opacity="0.35" />
             <path d="M90 242V162H290V242" />
             <path d="M125 242V188C125 162 156 146 190 146C224 146 255 162 255 188V242" fill={bg} />
             <line x1="108" y1="162" x2="108" y2="242" />
@@ -305,17 +309,19 @@ export const CityVisual: React.FC<CityVisualProps> = ({
           </div>
         </div>
       ) : (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 py-3 flex items-end justify-between gap-2">
-          <div className="min-w-0">
-            <span className="block text-[14px] leading-snug tracking-wide opacity-75 font-sans">
-              {oblast}
-            </span>
+        <>
+          <div className="pointer-events-none absolute inset-x-0 top-0 px-4 py-3">
             <span className="block font-display font-bold text-[20px] leading-tight">
               {name}
             </span>
           </div>
-          <span className="w-2.5 h-2.5 rounded-full bg-[#F6C545] shrink-0" />
-        </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[19.33%] px-4 flex items-center justify-between gap-2">
+            <span className="block text-[14px] leading-[1.12] tracking-wide opacity-80 font-sans min-w-0">
+              {oblast}
+            </span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F6C545] shrink-0" />
+          </div>
+        </>
       )}
     </div>
   );

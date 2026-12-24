@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Search, ArrowRight, MapPin, BookOpen, Compass } from 'lucide-react';
+import { Search, ArrowRight } from 'lucide-react';
 import ukraineMap from '@svg-maps/ukraine';
 import { LiteraryData, PageId } from '../types';
 import { BookCover } from '../components/EditorialVisuals';
@@ -241,8 +241,30 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div className="flex flex-col gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#F6C545] text-[#111111] flex items-center justify-center">
-                <MapPin className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-lg bg-[#F6C545] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-5 h-5"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0Z"
+                    fill="#FFFFFF"
+                    stroke="#111111"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="10"
+                    r="3"
+                    fill="#F6C545"
+                    stroke="#111111"
+                    strokeWidth="2"
+                  />
+                </svg>
               </div>
               <h2 className="font-display text-2xl font-bold">Інтерактивна карта</h2>
               <p className="text-sm text-[#111111]/72 dark:text-[#FFFFFF]/72 leading-relaxed">
@@ -260,8 +282,30 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#111111] flex items-center justify-center">
-                <BookOpen className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-lg bg-[#111111] dark:bg-[#FFFFFF] text-[#FFFFFF] dark:text-[#111111] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-5 h-5"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z"
+                    fill="#F6C545"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"
+                    fill="#F6C545"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </div>
               <h2 className="font-display text-2xl font-bold">Бібліотека творів</h2>
               <p className="text-sm text-[#111111]/72 dark:text-[#FFFFFF]/72 leading-relaxed">
@@ -279,8 +323,37 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#111111] flex items-center justify-center">
-                <Compass className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] dark:bg-[#111111] border border-[#111111]/25 dark:border-[#FFFFFF]/30 text-[#111111] dark:text-[#FFFFFF] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-5 h-5"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9.5"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                  />
+                  <g transform="rotate(45 12 12)">
+                    <path
+                      d="M12 5.2L14.8 12H9.2L12 5.2Z"
+                      fill="#F6C545"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M12 18.8L14.8 12H9.2L12 18.8Z"
+                      fill="currentColor"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+                </svg>
               </div>
               <h2 className="font-display text-2xl font-bold">Покажчик географії</h2>
               <p className="text-sm text-[#111111]/72 dark:text-[#FFFFFF]/72 leading-relaxed">

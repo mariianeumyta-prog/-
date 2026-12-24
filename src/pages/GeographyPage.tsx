@@ -27,7 +27,7 @@ interface GeographyPageProps {
   onOpenAdminEdit: (mode: AdminEntityMode) => void;
 }
 
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 15;
 
 export const GeographyPage: React.FC<GeographyPageProps> = ({
   data,
@@ -534,7 +534,7 @@ export const GeographyPage: React.FC<GeographyPageProps> = ({
           )}
         </AnimatePresence>
 
-        {/* Right: 5x2 Grid */}
+        {/* Right: 5x3 Grid */}
         <div className="flex-1 w-full">
           {paginated.length === 0 ? (
             <div className="py-20 text-center border border-dashed border-[#111111]/20 dark:border-[#FFFFFF]/20 rounded-xl">
@@ -811,7 +811,7 @@ export const SettlementDetailPage: React.FC<SettlementDetailPageProps> = ({
 
           <section className="pt-5 border-t border-[#111111]/10 dark:border-[#FFFFFF]/10">
             <h2 className="font-display font-bold text-[20px] mb-3">
-              Жанри книг, закріплені за населеним пунктом*
+              Жанри книг, закріплені за населеним пунктом
             </h2>
             {genres.length === 0 ? (
               <p className="text-sm text-[#111111]/55 dark:text-[#FFFFFF]/55">—</p>
