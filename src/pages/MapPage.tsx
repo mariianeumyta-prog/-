@@ -49,6 +49,7 @@ export const MapPage: React.FC<MapPageProps> = ({
   onOpenAdminEdit,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mapAreaRef = useRef<HTMLDivElement>(null);
 
   // Zoom & Pan state
   const [zoom, setZoom] = useState(1);
@@ -146,12 +147,19 @@ export const MapPage: React.FC<MapPageProps> = ({
     }
   };
 
-  // Mouse wheel zoom
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.2 : -0.2;
-    setZoom((z) => Math.max(0.8, Math.min(3.5, Number((z + delta).toFixed(2)))));
-  };
+  // Mouse wheel zoom (non-passive native listener so the page never scrolls when hovering the map)
+  useEffect(() => {
+    const el = mapAreaRef.current;
+    if (!el) return;
+    const onNativeWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      setZoom((z) => Math.max(0.8, Math.min(3.5, Number((z + delta).toFixed(2)))));
+    };
+    el.addEventListener('wheel', onNativeWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onNativeWheel);
+  }, []);
 
   // Drag panning (LMB)
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -233,12 +241,12 @@ export const MapPage: React.FC<MapPageProps> = ({
       >
         {/* Left: Interactive Map (2/3 width when selected, full width otherwise) */}
         <motion.div
+          ref={mapAreaRef}
           layout
           transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-          className={`relative h-full overflow-hidden select-none ${
+          className={`relative h-full overflow-hidden select-none overscroll-contain ${
             hasSelection ? 'w-full lg:w-2/3' : 'w-full'
           } ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
-          onWheel={handleWheel}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}

@@ -47,7 +47,7 @@ type DetailReturnEntry =
   | { page: 'settlement-detail'; settlementId: string; name: string };
 
 const STORAGE_KEYS = {
-  data: 'litmapa_data_v5',
+  data: 'litmapa_data_v6',
   submissions: 'litmapa_submissions_v1',
   theme: 'litmapa_theme_v1',
   season: 'litmapa_season_v1',
