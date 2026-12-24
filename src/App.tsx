@@ -23,7 +23,6 @@ import {
 } from './utils/helpers';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { SiteWatermark } from './components/BrandLogo';
 import { SeasonalBackdrop } from './components/SeasonalBackdrop';
 import {
   AdminEditModal,
@@ -47,7 +46,7 @@ type DetailReturnEntry =
   | { page: 'settlement-detail'; settlementId: string; name: string };
 
 const STORAGE_KEYS = {
-  data: 'litmapa_data_v6',
+  data: 'litmapa_data_v8',
   submissions: 'litmapa_submissions_v1',
   theme: 'litmapa_theme_v1',
   season: 'litmapa_season_v1',
@@ -379,7 +378,7 @@ export default function App() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'ЛітМапа України',
+          title: 'ЛітКрай',
           text: 'Інтерактивна літературно-географічна карта України',
           url,
         });
@@ -413,9 +412,6 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] dark:bg-[#111111] text-[#111111] dark:text-[#FFFFFF] transition-colors relative">
       {/* Seasonal Background */}
       <SeasonalBackdrop season={season} />
-
-      {/* Subtle Anti-Crop Screenshot Watermark */}
-      <SiteWatermark />
 
       {/* Header */}
       <Header

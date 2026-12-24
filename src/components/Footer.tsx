@@ -112,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom line */}
         <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#111111]/55 dark:text-[#FFFFFF]/55">
-          <span>© 2026 ЛітМапа України. Усі права захищено. Захищено від індексації ШІ.</span>
+          <span>© 2026 ЛітКрай. Усі права захищено. Захищено від індексації ШІ.</span>
           <button
             type="button"
             onClick={() => onNavigate('admin')}

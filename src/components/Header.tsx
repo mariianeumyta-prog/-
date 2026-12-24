@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
           type="button"
           onClick={() => onNavigate('home')}
           className="text-[#111111] dark:text-[#FFFFFF] hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F6C545] cursor-pointer whitespace-nowrap shrink-0"
-          aria-label="Перейти на головну сторінку ЛітМапа України"
+          aria-label="Перейти на головну сторінку ЛітКрай"
         >
           <BrandLogo size="md" />
         </button>

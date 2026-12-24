@@ -62,7 +62,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <span
           className={`font-display font-bold tracking-tight whitespace-nowrap shrink-0 ${textSize}`}
         >
-          ЛітМапа України
+          ЛітКрай
         </span>
       )}
     </span>
@@ -95,7 +95,7 @@ export const SiteWatermark: React.FC = () => {
         >
           <BrandMark className="w-5 h-5" />
           <span className="font-display font-bold text-sm tracking-wide whitespace-nowrap">
-            ЛітМапа України
+            ЛітКрай
           </span>
         </div>
       ))}

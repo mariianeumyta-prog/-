@@ -205,7 +205,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       cx={s.x}
                       cy={s.y}
                       r="11"
-                      className="fill-[#F6C545]/25 transition-transform origin-center group-hover:scale-125"
+                      className="fill-[#F6C545]/25 group-hover:fill-[#F6C545]/50 transition-colors pointer-events-none"
                     />
                     <circle
                       cx={s.x}

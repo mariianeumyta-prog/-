@@ -62,7 +62,7 @@ export const AboutPage: React.FC<{
     <div className="space-y-4">
       <h1 className="font-display text-4xl sm:text-5xl font-bold">Про проєкт</h1>
       <p className="text-lg text-[#111111]/75 dark:text-[#FFFFFF]/75 leading-relaxed max-w-2xl">
-        «ЛітМапа України» — це інтерактивний культурно-освітній простір, створений для того,
+        «ЛітКрай» — це інтерактивний культурно-освітній простір, створений для того,
         щоб показати нерозривний зв’язок між українським словом і географією країни.
       </p>
     </div>
@@ -118,7 +118,7 @@ export const AboutPage: React.FC<{
       <p>
         Усі форми зворотного зв’язку блокують російські електронні домени (.ru, .рф, .su).
         Сайт містить захист від автоматизованого збору даних моделями ШІ (robots.txt і meta-теги
-        opt-out) та делікатний водяний знак логотипу на сторінках.
+        opt-out).
       </p>
     </div>
   </motion.div>
@@ -137,7 +137,7 @@ export const ContactsPage: React.FC<{ onOpenFeedback: () => void }> = ({
       <h1 className="font-display text-4xl sm:text-5xl font-bold">Контакти</h1>
       <p className="text-lg text-[#111111]/75 dark:text-[#FFFFFF]/75 max-w-2xl leading-relaxed">
         Маєте пропозиції, хочете доповнити інформацію про авторів чи помітили неточність?
-        Напишіть команді проєкту «ЛітМапа України».
+        Напишіть команді проєкту «ЛітКрай».
       </p>
     </div>
 
@@ -173,7 +173,7 @@ export const ContactsPage: React.FC<{ onOpenFeedback: () => void }> = ({
             <span className="font-semibold text-[#111111] dark:text-[#FFFFFF]">
               Модерація реєстру:
             </span>{' '}
-            головний адміністратор «ЛітМапа України»
+            головний адміністратор «ЛітКрай»
           </p>
         </div>
       </div>

@@ -178,6 +178,7 @@ interface CityVisualProps {
   oblast: string;
   className?: string;
   aspect?: 'card' | 'wide' | 'detail';
+  captionPosition?: 'bottom-left' | 'top-left';
 }
 
 /**
@@ -189,6 +190,7 @@ export const CityVisual: React.FC<CityVisualProps> = ({
   oblast,
   className = '',
   aspect = 'card',
+  captionPosition = 'bottom-left',
 }) => {
   const aspectClass =
     aspect === 'wide'
@@ -291,17 +293,30 @@ export const CityVisual: React.FC<CityVisualProps> = ({
       </svg>
 
       {/* Editorial caption stamp */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 py-3 flex items-end justify-between gap-2">
-        <div className="min-w-0">
-          <span className="block text-[14px] leading-snug tracking-wide opacity-75 font-sans">
-            {oblast}
-          </span>
-          <span className="block font-display font-bold text-[20px] leading-tight">
-            {name}
-          </span>
+      {captionPosition === 'top-left' ? (
+        <div className="pointer-events-none absolute inset-x-0 top-0 px-4 py-3 pr-14 flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <span className="block font-display font-bold text-[20px] leading-tight">
+              {name}
+            </span>
+            <span className="block text-[14px] leading-snug tracking-wide opacity-75 font-sans mt-0.5">
+              {oblast}
+            </span>
+          </div>
         </div>
-        <span className="w-2.5 h-2.5 rounded-full bg-[#F6C545] shrink-0" />
-      </div>
+      ) : (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 py-3 flex items-end justify-between gap-2">
+          <div className="min-w-0">
+            <span className="block text-[14px] leading-snug tracking-wide opacity-75 font-sans">
+              {oblast}
+            </span>
+            <span className="block font-display font-bold text-[20px] leading-tight">
+              {name}
+            </span>
+          </div>
+          <span className="w-2.5 h-2.5 rounded-full bg-[#F6C545] shrink-0" />
+        </div>
+      )}
     </div>
   );
 };
