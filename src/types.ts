@@ -46,6 +46,7 @@ export interface Book {
   isbn: string;
   settlementId: string;
   coverVariant: number;
+  coverUrl?: string;
 }
 
 export interface Settlement {

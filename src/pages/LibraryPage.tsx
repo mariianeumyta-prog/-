@@ -197,7 +197,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
               <span>Видавництво: {appliedFilters.publisherFilter}</span>
             )}
             {appliedFilters.yearMode === 'exact' && appliedFilters.exactYear && (
-              <span>Рік: {appliedFilters.exactYear}</span>
+              <span>Рік видання: {appliedFilters.exactYear}</span>
             )}
             {appliedFilters.selectedGenre && <span>Жанр: {appliedFilters.selectedGenre}</span>}
             <button
@@ -509,6 +509,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
                       authorName={author?.fullName || ''}
                       year={book.year}
                       variant={book.coverVariant}
+                      coverUrl={book.coverUrl}
                       className="w-full group-hover:-translate-y-1.5 group-hover:shadow-xl transition-all duration-300"
                     />
                     <span className="font-semibold text-sm leading-snug group-hover:underline underline-offset-4 decoration-[#F6C545]">
@@ -624,6 +625,7 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
               authorName={author?.fullName || ''}
               year={book.year}
               variant={book.coverVariant}
+              coverUrl={book.coverUrl}
               size="detail"
               className="shadow-2xl"
             />

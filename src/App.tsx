@@ -42,7 +42,7 @@ import {
 } from './pages/AboutContactsAdmin';
 
 const STORAGE_KEYS = {
-  data: 'litmapa_data_v2',
+  data: 'litmapa_data_v4',
   submissions: 'litmapa_submissions_v1',
   theme: 'litmapa_theme_v1',
   season: 'litmapa_season_v1',

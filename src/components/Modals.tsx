@@ -407,6 +407,7 @@ export const AdminEditModal: React.FC<AdminEditModalProps> = ({
   const [annotation, setAnnotation] = useState('');
   const [isbn, setIsbn] = useState('');
   const [settlementId, setSettlementId] = useState('');
+  const [coverUrl, setCoverUrl] = useState('');
 
   // Settlement fields
   const [name, setName] = useState('');
@@ -439,6 +440,7 @@ export const AdminEditModal: React.FC<AdminEditModalProps> = ({
       setAnnotation(b?.annotation || '');
       setIsbn(b?.isbn || '');
       setSettlementId(b?.settlementId || settlements[0]?.id || '');
+      setCoverUrl(b?.coverUrl || '');
     } else if (mode.type === 'settlement') {
       const s = mode.item;
       setName(s?.name || '');
@@ -481,6 +483,7 @@ export const AdminEditModal: React.FC<AdminEditModalProps> = ({
         isbn: isbn.trim() || '978-617-000-000-0',
         settlementId,
         coverVariant: mode.item?.coverVariant ?? Math.floor(Math.random() * 15),
+        coverUrl: coverUrl.trim() || undefined,
       });
     } else if (mode.type === 'settlement') {
       if (!name.trim()) return;
@@ -593,6 +596,12 @@ export const AdminEditModal: React.FC<AdminEditModalProps> = ({
                       </select>
                     </div>
                   </div>
+                  <Field
+                    label="URL обкладинки (необов’язково)"
+                    value={coverUrl}
+                    onChange={setCoverUrl}
+                    placeholder="https://... або /assets/covers/..."
+                  />
                   <div>
                     <label className="block text-sm font-medium mb-1.5">Анотація</label>
                     <textarea

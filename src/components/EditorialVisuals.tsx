@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Settlement } from '../types';
 
 interface BookCoverProps {
@@ -6,6 +6,7 @@ interface BookCoverProps {
   authorName: string;
   year: number;
   variant: number;
+  coverUrl?: string;
   className?: string;
   size?: 'grid' | 'detail';
 }
@@ -19,17 +20,41 @@ const COVER_PALETTES = [
 ];
 
 /**
- * Editorial modernist book cover respecting the exact 1 : 1.75 vertical ratio
- * specified in the design concept. Zero external hotlink risk.
+ * Displays verified ISBN cover image when available, with automatic fallback
+ * to an editorial modernist cover respecting the exact 1 : 1.75 vertical ratio.
  */
 export const BookCover: React.FC<BookCoverProps> = ({
   title,
   authorName,
   year,
   variant,
+  coverUrl,
   className = '',
   size = 'grid',
 }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [coverUrl]);
+
+  if (coverUrl && !imgFailed) {
+    return (
+      <div
+        style={{ aspectRatio: '1 / 1.75' }}
+        className={`relative overflow-hidden border border-[#111111]/15 dark:border-[#FFFFFF]/15 bg-[#F4F1EA] dark:bg-[#1B1B1B] select-none transition-transform duration-300 ${className}`}
+      >
+        <img
+          src={coverUrl}
+          alt={`Обкладинка книги «${title}» (${authorName})`}
+          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
+          className="w-full h-full object-cover object-center"
+        />
+      </div>
+    );
+  }
+
   const palette = COVER_PALETTES[variant % COVER_PALETTES.length];
   const pattern = variant % 5;
 

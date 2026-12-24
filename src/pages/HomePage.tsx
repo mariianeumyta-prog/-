@@ -154,7 +154,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {/* Quick search suggestions as quiet unboxed links */}
               <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#111111]/55 dark:text-[#FFFFFF]/55">
                 <span>Швидкий пошук:</span>
-                {['Харків', 'Місто', 'Леся Українка', 'Острог', 'Кобзар'].map((term, idx) => (
+                {['Київ', 'Львів', 'Доця', 'Сергій Жадан', 'Криворівня'].map((term, idx) => (
                   <React.Fragment key={term}>
                     {idx > 0 && <span aria-hidden="true">·</span>}
                     <button
@@ -333,6 +333,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   authorName={author?.fullName || ''}
                   year={book.year}
                   variant={book.coverVariant}
+                  coverUrl={book.coverUrl}
                   className="w-full group-hover:-translate-y-1.5 group-hover:shadow-lg transition-all duration-300"
                 />
                 <span className="font-medium text-sm group-hover:underline underline-offset-4">
