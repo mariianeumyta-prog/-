@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AlertTriangle, Check } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Check } from 'lucide-react';
 import {
   Author,
   Book,
@@ -41,6 +42,10 @@ import {
   SearchNotFoundPage,
 } from './pages/AboutContactsAdmin';
 
+type DetailReturnEntry =
+  | { page: 'book-detail'; bookId: string; title: string }
+  | { page: 'settlement-detail'; settlementId: string; name: string };
+
 const STORAGE_KEYS = {
   data: 'litmapa_data_v5',
   submissions: 'litmapa_submissions_v1',
@@ -74,6 +79,7 @@ export default function App() {
   const [activeSettlementId, setActiveSettlementId] = useState<string | null>(null);
   const [notFoundQuery, setNotFoundQuery] = useState<string>('');
   const [libraryFilters, setLibraryFilters] = useState<LibraryFilters>(defaultLibraryFilters());
+  const [infoReturnStack, setInfoReturnStack] = useState<DetailReturnEntry[]>([]);
 
   // Modals & toast
   const [submissionModalOpen, setSubmissionModalOpen] = useState(false);
@@ -111,12 +117,92 @@ export default function App() {
     return () => mq.removeEventListener('change', apply);
   }, [themeMode]);
 
-  const navigateTo = (page: PageId) => {
+  const activeBook = data.books.find((b) => b.id === activeBookId) || data.books[0];
+  const activeSettlement =
+    data.settlements.find((s) => s.id === activeSettlementId) || data.settlements[0];
+
+  const navigateTo = (page: PageId, options?: { recordHistory?: boolean; targetBookId?: string; targetSettlementId?: string }) => {
+    const recordHistory = options?.recordHistory !== false;
+    const isLeavingBook =
+      currentPage === 'book-detail' &&
+      activeBook &&
+      (page !== 'book-detail' || (options?.targetBookId && options.targetBookId !== activeBook.id));
+    const isLeavingSettlement =
+      currentPage === 'settlement-detail' &&
+      activeSettlement &&
+      (page !== 'settlement-detail' ||
+        (options?.targetSettlementId && options.targetSettlementId !== activeSettlement.id));
+
+    if (recordHistory && (isLeavingBook || isLeavingSettlement)) {
+      const entry: DetailReturnEntry = isLeavingBook
+        ? { page: 'book-detail', bookId: activeBook.id, title: activeBook.title }
+        : {
+            page: 'settlement-detail',
+            settlementId: activeSettlement.id,
+            name: activeSettlement.name,
+          };
+      setInfoReturnStack((prev) => {
+        const last = prev[prev.length - 1];
+        if (
+          last &&
+          last.page === entry.page &&
+          ((last.page === 'book-detail' && entry.page === 'book-detail' && last.bookId === entry.bookId) ||
+            (last.page === 'settlement-detail' &&
+              entry.page === 'settlement-detail' &&
+              last.settlementId === entry.settlementId))
+        ) {
+          return prev;
+        }
+        return [...prev, entry];
+      });
+    } else if (recordHistory && page === 'book-detail' && options?.targetBookId) {
+      setInfoReturnStack((prev) => {
+        const last = prev[prev.length - 1];
+        if (last && last.page === 'book-detail' && last.bookId === options.targetBookId) {
+          return prev.slice(0, -1);
+        }
+        return prev;
+      });
+    } else if (recordHistory && page === 'settlement-detail' && options?.targetSettlementId) {
+      setInfoReturnStack((prev) => {
+        const last = prev[prev.length - 1];
+        if (
+          last &&
+          last.page === 'settlement-detail' &&
+          last.settlementId === options.targetSettlementId
+        ) {
+          return prev.slice(0, -1);
+        }
+        return prev;
+      });
+    }
+
     if (page !== 'map') {
       setMapHighlightQuery('');
     }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleGoBack = () => {
+    if (infoReturnStack.length > 0) {
+      const prev = infoReturnStack[infoReturnStack.length - 1];
+      setInfoReturnStack((stack) => stack.slice(0, -1));
+      if (prev.page === 'book-detail') {
+        setActiveBookId(prev.bookId);
+        navigateTo('book-detail', { recordHistory: false });
+      } else {
+        setActiveSettlementId(prev.settlementId);
+        navigateTo('settlement-detail', { recordHistory: false });
+      }
+      return;
+    }
+
+    if (currentPage === 'book-detail') {
+      navigateTo('library', { recordHistory: false });
+    } else if (currentPage === 'settlement-detail') {
+      navigateTo('geography', { recordHistory: false });
+    }
   };
 
   // Global search from HomePage
@@ -172,12 +258,12 @@ export default function App() {
   // Cross-links between pages
   const openBookDetail = (bookId: string) => {
     setActiveBookId(bookId);
-    navigateTo('book-detail');
+    navigateTo('book-detail', { targetBookId: bookId });
   };
 
   const openSettlementDetail = (settlementId: string) => {
     setActiveSettlementId(settlementId);
-    navigateTo('settlement-detail');
+    navigateTo('settlement-detail', { targetSettlementId: settlementId });
   };
 
   const openSettlementOnMap = (settlementId: string) => {
@@ -310,9 +396,18 @@ export default function App() {
     }
   };
 
-  const activeBook = data.books.find((b) => b.id === activeBookId) || data.books[0];
-  const activeSettlement =
-    data.settlements.find((s) => s.id === activeSettlementId) || data.settlements[0];
+  const isDetailPage =
+    currentPage === 'book-detail' || currentPage === 'settlement-detail';
+  const lastReturnEntry =
+    infoReturnStack.length > 0 ? infoReturnStack[infoReturnStack.length - 1] : null;
+  const showFixedBackArrow = isDetailPage || Boolean(lastReturnEntry);
+  const backArrowLabel = lastReturnEntry
+    ? lastReturnEntry.page === 'book-detail'
+      ? `Повернутися до книги «${lastReturnEntry.title}»`
+      : `Повернутися до населеного пункту «${lastReturnEntry.name}»`
+    : currentPage === 'book-detail'
+      ? 'Повернутися до бібліотеки'
+      : 'Повернутися до географії';
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] dark:bg-[#111111] text-[#111111] dark:text-[#FFFFFF] transition-colors relative">
@@ -331,8 +426,28 @@ export default function App() {
         isAdmin={isAdmin}
       />
 
+      {/* Unified Fixed Top-Left Back Arrow (detail pages & returning from them) */}
+      {showFixedBackArrow &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <button
+            type="button"
+            onClick={handleGoBack}
+            aria-label={backArrowLabel}
+            title={backArrowLabel}
+            className="fixed top-20 left-4 sm:left-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#111111]/20 dark:border-[#FFFFFF]/20 bg-[#FFFFFF]/95 dark:bg-[#171717]/95 backdrop-blur-md shadow-md text-[#111111] dark:text-[#FFFFFF] hover:bg-[#F6C545] hover:border-[#F6C545] hover:text-[#111111] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>,
+          document.body
+        )}
+
       {/* Main Page View */}
-      <main className="flex-1 relative z-20">
+      <main
+        className={`flex-1 relative z-20 ${
+          !isDetailPage && showFixedBackArrow ? 'pt-12' : ''
+        }`}
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={
@@ -394,7 +509,6 @@ export default function App() {
               <BookDetailPage
                 book={activeBook}
                 data={data}
-                onBack={() => navigateTo('library')}
                 onFilterByAuthor={filterLibraryByAuthor}
                 onFilterByYear={filterLibraryByYear}
                 onFilterByPublisher={filterLibraryByPublisher}
@@ -418,7 +532,6 @@ export default function App() {
               <SettlementDetailPage
                 settlement={activeSettlement}
                 data={data}
-                onBack={() => navigateTo('geography')}
                 onOpenAuthorInLibrary={filterLibraryByAuthor}
                 onOpenBookDetail={openBookDetail}
                 onFilterByGenre={filterLibraryByGenre}

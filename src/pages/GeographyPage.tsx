@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   SlidersHorizontal,
   X,
-  ArrowLeft,
   ExternalLink,
   Plus,
   Pencil,
@@ -651,7 +650,6 @@ const ModeToggle: React.FC<{
 interface SettlementDetailPageProps {
   settlement: Settlement;
   data: LiteraryData;
-  onBack: () => void;
   onOpenAuthorInLibrary: (authorId: string) => void;
   onOpenBookDetail: (bookId: string) => void;
   onFilterByGenre: (genre: string) => void;
@@ -663,7 +661,6 @@ interface SettlementDetailPageProps {
 export const SettlementDetailPage: React.FC<SettlementDetailPageProps> = ({
   settlement,
   data,
-  onBack,
   onOpenAuthorInLibrary,
   onOpenBookDetail,
   onFilterByGenre,
@@ -671,33 +668,13 @@ export const SettlementDetailPage: React.FC<SettlementDetailPageProps> = ({
   isAdmin,
   onOpenAdminEdit,
 }) => {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 180);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   const authors = data.authors.filter((a) => a.settlementIds.includes(settlement.id));
   const books = data.books.filter((b) => b.settlementId === settlement.id);
   const locations = data.locations.filter((l) => l.settlementId === settlement.id);
   const genres = Array.from(new Set(books.map((b) => b.genre)));
 
   return (
-    <div className="relative z-20 max-w-[1440px] mx-auto px-6 lg:px-10 py-10 min-h-[75vh]">
-      <motion.button
-        type="button"
-        layout
-        onClick={onBack}
-        aria-label="Повернутися до географії"
-        className={`inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#111111]/20 dark:border-[#FFFFFF]/20 bg-[#FFFFFF]/95 dark:bg-[#171717]/95 backdrop-blur-md shadow-md hover:bg-[#F6C545] hover:border-[#F6C545] hover:text-[#111111] transition-colors cursor-pointer z-30 ${
-          scrolled ? 'fixed bottom-6 left-6' : 'relative mb-8'
-        }`}
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </motion.button>
-
+    <div className="relative z-20 max-w-[1440px] mx-auto px-6 lg:px-10 pt-20 pb-10 min-h-[75vh]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-5 flex flex-col gap-4">
           <CityVisual

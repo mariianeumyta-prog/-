@@ -1,10 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   SlidersHorizontal,
   X,
-  ArrowLeft,
   ExternalLink,
   Plus,
   Pencil,
@@ -568,7 +566,6 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
 interface BookDetailPageProps {
   book: Book;
   data: LiteraryData;
-  onBack: () => void;
   onFilterByAuthor: (authorId: string) => void;
   onFilterByYear: (year: number) => void;
   onFilterByPublisher: (publisher: string) => void;
@@ -581,7 +578,6 @@ interface BookDetailPageProps {
 export const BookDetailPage: React.FC<BookDetailPageProps> = ({
   book,
   data,
-  onBack,
   onFilterByAuthor,
   onFilterByYear,
   onFilterByPublisher,
@@ -595,21 +591,6 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
 
   return (
     <div className="relative z-20 max-w-[1440px] mx-auto px-6 lg:px-10 pt-20 pb-10 min-h-[75vh]">
-      {/* Fixed Back Button in top-left corner (remains visible while scrolling) */}
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <button
-            type="button"
-            onClick={onBack}
-            aria-label="Повернутися до бібліотеки"
-            title="Повернутися до бібліотеки"
-            className="fixed top-20 left-4 sm:left-6 z-40 inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#111111]/20 dark:border-[#FFFFFF]/20 bg-[#FFFFFF]/95 dark:bg-[#171717]/95 backdrop-blur-md shadow-md text-[#111111] dark:text-[#FFFFFF] hover:bg-[#F6C545] hover:border-[#F6C545] hover:text-[#111111] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </button>,
-          document.body
-        )}
-
       {/* PDF proportions: Left ~35-40% column (cover ~24-25% page width, 300-350px x 450-520px, 1:1.75 ratio) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-5 flex items-center justify-center py-8 lg:py-14 bg-[#F8F7F3] dark:bg-[#181818] rounded-xl border border-[#111111]/10 dark:border-[#FFFFFF]/10">
