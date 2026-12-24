@@ -1,4 +1,4 @@
-import { GeographyFilters, LibraryFilters, SeasonId } from '../types';
+import { Book, GeographyFilters, LibraryFilters, SeasonId } from '../types';
 
 export const UKRAINIAN_ALPHABET = [
   'А', 'Б', 'В', 'Г', 'Ґ', 'Д', 'Е', 'Є', 'Ж', 'З',
@@ -9,6 +9,46 @@ export const UKRAINIAN_ALPHABET = [
 
 export const compareUk = (a: string, b: string): number =>
   a.localeCompare(b, 'uk', { sensitivity: 'base' });
+
+export const parseBookGenres = (genreString: string): string[] =>
+  genreString
+    .split(',')
+    .map((g) => g.trim())
+    .filter(Boolean);
+
+export const normalizeGenreKey = (genre: string): string =>
+  genre.trim().toLocaleLowerCase('uk');
+
+export const capitalizeGenre = (genre: string): string => {
+  const trimmed = genre.trim();
+  if (!trimmed) return '';
+  return trimmed[0].toLocaleUpperCase('uk') + trimmed.slice(1);
+};
+
+export const getUniqueGenres = (books: Book[]): string[] => {
+  const seen = new Map<string, string>();
+  for (const book of books) {
+    for (const raw of parseBookGenres(book.genre)) {
+      const key = normalizeGenreKey(raw);
+      if (!seen.has(key)) {
+        seen.set(key, capitalizeGenre(raw));
+      }
+    }
+  }
+  return Array.from(seen.values()).sort(compareUk);
+};
+
+export const bookHasGenre = (book: Book, targetGenre: string): boolean => {
+  const targetKey = normalizeGenreKey(targetGenre);
+  if (!targetKey) return true;
+  return parseBookGenres(book.genre).some((g) => normalizeGenreKey(g) === targetKey);
+};
+
+export const bookHasAnyGenre = (book: Book, targetGenres: string[]): boolean => {
+  if (targetGenres.length === 0) return true;
+  const targetKeys = new Set(targetGenres.map(normalizeGenreKey));
+  return parseBookGenres(book.genre).some((g) => targetKeys.has(normalizeGenreKey(g)));
+};
 
 export const getInitialLetter = (text: string): string => {
   const cleaned = text.trim().replace(/^[«"'„(]+/, '');

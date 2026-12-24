@@ -20,6 +20,35 @@ const COVER_PALETTES = [
 ];
 
 /**
+ * Inserts Ukrainian syllable soft hyphens (\u00AD) into long single words so
+ * book titles never break off single letters or invalid consonant fragments.
+ */
+const SYLLABLE_HINTS: Record<string, string> = {
+  Ворошиловград: 'Воро\u00ADши\u00ADлов\u00ADград',
+  Мефістофеля: 'Мефіс\u00ADто\u00ADфеля',
+  Королівство: 'Коро\u00ADлів\u00ADство',
+  Королівства: 'Коро\u00ADлів\u00ADства',
+  українського: 'укра\u00ADїн\u00ADського',
+  самашедшого: 'сама\u00ADшед\u00ADшого',
+  Харківський: 'Харків\u00ADський',
+  постапокаліпсиса: 'пост\u00ADапо\u00ADкаліп\u00ADсиса',
+  Порцеляновий: 'Порце\u00ADля\u00ADновий',
+  проясненнями: 'прояс\u00ADнен\u00ADнями',
+  Конотопська: 'Коно\u00ADтоп\u00ADська',
+  constrictor: 'con\u00ADstric\u00ADtor',
+};
+
+const formatTitleWithSyllables = (title: string): string => {
+  let result = title;
+  for (const [word, hyphenated] of Object.entries(SYLLABLE_HINTS)) {
+    if (result.includes(word)) {
+      result = result.split(word).join(hyphenated);
+    }
+  }
+  return result;
+};
+
+/**
  * Displays verified ISBN cover image when available, with automatic fallback
  * to an editorial modernist cover respecting the exact 1 : 1.75 vertical ratio.
  */
@@ -57,6 +86,11 @@ export const BookCover: React.FC<BookCoverProps> = ({
 
   const palette = COVER_PALETTES[variant % COVER_PALETTES.length];
   const pattern = variant % 5;
+  const displayTitle = formatTitleWithSyllables(title);
+  const longestWordLen = Math.max(
+    ...title.split(/[\s«»„“,.:;!?()—-]+/).map((w) => w.length),
+    0
+  );
 
   return (
     <div
@@ -65,7 +99,7 @@ export const BookCover: React.FC<BookCoverProps> = ({
         backgroundColor: palette.bg,
         color: palette.fg,
       }}
-      className={`relative overflow-hidden border border-[#111111]/15 dark:border-[#FFFFFF]/15 select-none flex flex-col justify-between transition-transform duration-300 ${
+      className={`relative overflow-hidden border border-[#111111]/15 dark:border-[#FFFFFF]/15 select-none flex flex-col transition-transform duration-300 ${
         size === 'detail' ? 'p-7 sm:p-8' : 'p-4'
       } ${className}`}
     >
@@ -75,57 +109,12 @@ export const BookCover: React.FC<BookCoverProps> = ({
         aria-hidden="true"
       />
 
-      {/* Geometric editorial motif layer */}
-      <svg
-        viewBox="0 0 200 350"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 w-full h-full opacity-90"
-        aria-hidden="true"
-      >
-        {pattern === 0 && (
-          <>
-            <circle cx="155" cy="245" r="78" fill={palette.accent} opacity="0.92" />
-            <line x1="20" y1="295" x2="180" y2="295" stroke={palette.fg} strokeWidth="1" opacity="0.3" />
-            <rect x="26" y="210" width="52" height="52" stroke={palette.fg} strokeWidth="1.2" fill="none" opacity="0.45" />
-          </>
-        )}
-        {pattern === 1 && (
-          <>
-            <rect x="18" y="190" width="164" height="125" fill={palette.accent} opacity="0.1" />
-            <path d="M20 310 L100 185 L180 310 Z" fill="none" stroke={palette.accent} strokeWidth="1.8" opacity="0.7" />
-            <circle cx="100" cy="256" r="18" fill={palette.accent} />
-          </>
-        )}
-        {pattern === 2 && (
-          <>
-            <rect x="0" y="218" width="200" height="84" fill={palette.accent} />
-            <line x1="0" y1="218" x2="200" y2="218" stroke={palette.fg} strokeWidth="1" opacity="0.25" />
-            <circle cx="100" cy="260" r="24" stroke={palette.fg} strokeWidth="1.5" fill="none" />
-          </>
-        )}
-        {pattern === 3 && (
-          <>
-            <circle cx="100" cy="235" r="64" stroke={palette.accent} strokeWidth="1.4" fill="none" opacity="0.45" />
-            <circle cx="100" cy="235" r="42" stroke={palette.fg} strokeWidth="1.2" fill="none" opacity="0.8" />
-            <rect x="86" y="221" width="28" height="28" transform="rotate(45 100 235)" fill={palette.fg} />
-          </>
-        )}
-        {pattern === 4 && (
-          <>
-            <rect x="24" y="195" width="152" height="118" fill={palette.accent} />
-            <line x1="24" y1="195" x2="176" y2="313" stroke={palette.fg} strokeWidth="1.2" opacity="0.35" />
-            <line x1="176" y1="195" x2="24" y2="313" stroke={palette.fg} strokeWidth="1.2" opacity="0.35" />
-            <circle cx="100" cy="254" r="22" fill={palette.bg} />
-          </>
-        )}
-      </svg>
-
-      {/* Top author & year */}
-      <div className="relative z-10 flex flex-col gap-1">
+      {/* Top author */}
+      <div className="relative z-10 flex flex-col gap-1 shrink-0">
         <span
           style={{ color: palette.sub }}
           className={`font-sans tracking-wide leading-tight ${
-            size === 'detail' ? 'text-sm font-medium' : 'text-[18px] font-medium'
+            size === 'detail' ? 'text-[18px] font-medium' : 'text-[18px] font-medium'
           }`}
         >
           {authorName}
@@ -136,32 +125,76 @@ export const BookCover: React.FC<BookCoverProps> = ({
         />
       </div>
 
-      {/* Main title */}
-      <div
-        className={`relative z-10 my-auto pt-3 ${
-          size === 'detail' ? 'pb-16' : 'pb-6'
-        }`}
-      >
+      {/* Main title — kept cleanly above the geometric illustration */}
+      <div className="relative z-10 pt-3 pb-3 shrink-0">
         <h3
-          className={`font-display font-bold leading-[1.08] tracking-tight break-words ${
+          style={{ hyphens: 'manual', overflowWrap: 'normal', wordBreak: 'normal' }}
+          className={`font-display font-bold leading-[1.08] tracking-tight ${
             size === 'detail'
               ? title.length > 20
                 ? 'text-2xl sm:text-3xl'
                 : 'text-3xl sm:text-4xl'
-              : title.length > 18
-                ? 'text-[22px] sm:text-[24px]'
+              : title.length > 18 || longestWordLen >= 13
+                ? 'text-[20px] sm:text-[22px]'
                 : 'text-[24px] sm:text-[26px]'
           }`}
         >
-          {title}
+          {displayTitle}
         </h3>
       </div>
 
+      {/* Geometric editorial motif layer — normal flow below title so text never overlaps */}
+      <div className="relative flex-1 min-h-[60px] flex items-end overflow-hidden my-1">
+        <svg
+          viewBox="0 0 200 135"
+          preserveAspectRatio="xMidYMax meet"
+          className="pointer-events-none w-full h-full max-h-full opacity-95"
+          aria-hidden="true"
+        >
+          {pattern === 0 && (
+            <>
+              <circle cx="145" cy="70" r="56" fill={palette.accent} opacity="0.92" />
+              <line x1="8" y1="118" x2="192" y2="118" stroke={palette.fg} strokeWidth="1.2" opacity="0.32" />
+              <rect x="18" y="42" width="48" height="48" stroke={palette.fg} strokeWidth="1.4" fill="none" opacity="0.48" />
+            </>
+          )}
+          {pattern === 1 && (
+            <>
+              <rect x="12" y="14" width="176" height="112" fill={palette.accent} opacity="0.1" />
+              <path d="M16 122 L100 14 L184 122 Z" fill="none" stroke={palette.accent} strokeWidth="2" opacity="0.75" />
+              <circle cx="100" cy="80" r="18" fill={palette.accent} />
+            </>
+          )}
+          {pattern === 2 && (
+            <>
+              <rect x="0" y="34" width="200" height="72" fill={palette.accent} />
+              <line x1="0" y1="34" x2="200" y2="34" stroke={palette.fg} strokeWidth="1.2" opacity="0.25" />
+              <circle cx="100" cy="70" r="22" stroke={palette.fg} strokeWidth="1.6" fill="none" />
+            </>
+          )}
+          {pattern === 3 && (
+            <>
+              <circle cx="100" cy="68" r="54" stroke={palette.accent} strokeWidth="1.6" fill="none" opacity="0.45" />
+              <circle cx="100" cy="68" r="35" stroke={palette.fg} strokeWidth="1.4" fill="none" opacity="0.8" />
+              <rect x="86" y="54" width="28" height="28" transform="rotate(45 100 68)" fill={palette.fg} />
+            </>
+          )}
+          {pattern === 4 && (
+            <>
+              <rect x="18" y="18" width="164" height="104" fill={palette.accent} />
+              <line x1="18" y1="18" x2="182" y2="122" stroke={palette.fg} strokeWidth="1.3" opacity="0.35" />
+              <line x1="182" y1="18" x2="18" y2="122" stroke={palette.fg} strokeWidth="1.3" opacity="0.35" />
+              <circle cx="100" cy="70" r="20" fill={palette.bg} />
+            </>
+          )}
+        </svg>
+      </div>
+
       {/* Bottom publication index */}
-      <div className="relative z-10 flex items-center justify-between pt-2">
+      <div className="relative z-10 flex items-center justify-between pt-2 shrink-0">
         <span
           style={{ color: palette.sub }}
-          className={`font-mono-num ${size === 'detail' ? 'text-xs' : 'text-[18px]'}`}
+          className={`font-mono-num ${size === 'detail' ? 'text-[16px]' : 'text-[18px]'}`}
         >
           {year}
         </span>

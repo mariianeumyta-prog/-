@@ -269,7 +269,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h2 className="font-display text-2xl font-bold">Інтерактивна карта</h2>
               <p className="text-sm text-[#111111]/72 dark:text-[#FFFFFF]/72 leading-relaxed">
                 Оберіть населений пункт на карті областей, щоб побачити всіх пов’язаних із ним
-                авторів, книги та літературні локації у зручній бічній панелі.
+                авторів, книги та літературні локації в зручній бічній панелі.
               </p>
               <button
                 type="button"
@@ -323,7 +323,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] dark:bg-[#111111] border border-[#111111]/25 dark:border-[#FFFFFF]/30 text-[#111111] dark:text-[#FFFFFF] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-[#F6C545] text-[#111111] dark:text-[#FFFFFF] flex items-center justify-center">
                 <svg
                   viewBox="0 0 24 24"
                   className="w-5 h-5"
@@ -334,7 +334,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     cx="12"
                     cy="12"
                     r="9.5"
-                    stroke="currentColor"
+                    className="fill-[#FFFFFF] dark:fill-[#111111] stroke-current"
                     strokeWidth="1.9"
                   />
                   <g transform="rotate(45 12 12)">
@@ -357,8 +357,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               <h2 className="font-display text-2xl font-bold">Покажчик географії</h2>
               <p className="text-sm text-[#111111]/72 dark:text-[#FFFFFF]/72 leading-relaxed">
-                Усі міста, області та літературні осередки — від будинку «Слово» у Харкові до
-                Острозької академії та Тарасової гори у Каневі.
+                Усі міста, області та літературні осередки — від будинку «Слово» в Харкові до
+                Острозької академії та Тарасової гори в Каневі.
               </p>
               <button
                 type="button"

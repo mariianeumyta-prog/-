@@ -13,9 +13,13 @@ import { GeographyFilters, InfoType, LiteraryData, Settlement } from '../types';
 import { CityVisual } from '../components/EditorialVisuals';
 import {
   UKRAINIAN_ALPHABET,
+  bookHasAnyGenre,
+  bookHasGenre,
   buildGoogleSearchUrl,
+  capitalizeGenre,
   compareUk,
   defaultGeographyFilters,
+  getUniqueGenres,
   isInLetterRange,
 } from '../utils/helpers';
 import { AdminEntityMode } from '../components/Modals';
@@ -45,10 +49,7 @@ export const GeographyPage: React.FC<GeographyPageProps> = ({
     [data.settlements]
   );
 
-  const genres = useMemo(
-    () => Array.from(new Set(data.books.map((b) => b.genre))).sort(compareUk),
-    [data.books]
-  );
+  const genres = useMemo(() => getUniqueGenres(data.books), [data.books]);
 
   const sortedAuthors = useMemo(
     () => [...data.authors].sort((a, b) => compareUk(a.lastName, b.lastName)),
@@ -82,11 +83,11 @@ export const GeographyPage: React.FC<GeographyPageProps> = ({
 
     if (f.genreMode === 'single' && f.selectedGenre) {
       list = list.filter((s) =>
-        data.books.some((b) => b.settlementId === s.id && b.genre === f.selectedGenre)
+        data.books.some((b) => b.settlementId === s.id && bookHasGenre(b, f.selectedGenre))
       );
     } else if (f.genreMode === 'multi' && f.selectedGenres.length > 0) {
       list = list.filter((s) =>
-        data.books.some((b) => b.settlementId === s.id && f.selectedGenres.includes(b.genre))
+        data.books.some((b) => b.settlementId === s.id && bookHasAnyGenre(b, f.selectedGenres))
       );
     }
 
@@ -218,7 +219,12 @@ export const GeographyPage: React.FC<GeographyPageProps> = ({
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#111111]/70 dark:text-[#FFFFFF]/70">
             {activeSettlementName && <span>Пункт: {activeSettlementName}</span>}
             {applied.selectedOblast && <span>Область: {applied.selectedOblast}</span>}
-            {applied.selectedGenre && <span>Жанр: {applied.selectedGenre}</span>}
+            {applied.selectedGenre && (
+              <span>Жанр: {capitalizeGenre(applied.selectedGenre)}</span>
+            )}
+            {applied.selectedGenres.length > 0 && (
+              <span>Жанри: {applied.selectedGenres.map(capitalizeGenre).join(', ')}</span>
+            )}
             {activeAuthorName && <span>Автор: {activeAuthorName}</span>}
             {applied.infoTypes.length > 0 && (
               <span>
@@ -671,7 +677,7 @@ export const SettlementDetailPage: React.FC<SettlementDetailPageProps> = ({
   const authors = data.authors.filter((a) => a.settlementIds.includes(settlement.id));
   const books = data.books.filter((b) => b.settlementId === settlement.id);
   const locations = data.locations.filter((l) => l.settlementId === settlement.id);
-  const genres = Array.from(new Set(books.map((b) => b.genre)));
+  const genres = getUniqueGenres(books);
 
   return (
     <div className="relative z-20 max-w-[1440px] mx-auto px-6 lg:px-10 pt-20 pb-10 min-h-[75vh]">

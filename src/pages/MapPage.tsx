@@ -258,7 +258,7 @@ export const MapPage: React.FC<MapPageProps> = ({
           {/* Top-left vertical Type Selector Box */}
           <div
             data-map-node="true"
-            className="absolute top-4 left-4 z-20 w-44 rounded-lg border border-[#111111]/15 dark:border-[#FFFFFF]/15 bg-[#FFFFFF]/95 dark:bg-[#111111]/95 backdrop-blur-md shadow-md p-2.5"
+            className="absolute top-4 left-4 z-20 w-52 rounded-lg border border-[#111111]/15 dark:border-[#FFFFFF]/15 bg-[#FFFFFF]/95 dark:bg-[#111111]/95 backdrop-blur-md shadow-md p-2.5"
           >
             <div
               className={`flex items-center justify-between gap-1 px-1 ${
@@ -321,7 +321,7 @@ export const MapPage: React.FC<MapPageProps> = ({
                         onClick={() => handleTypeClick(opt.id)}
                         onDoubleClick={() => handleTypeDoubleClick(opt.id)}
                         title="Клік — вибрати / скинути. Подвійний клік — закріпити та обрати другий пункт."
-                        className={`w-full px-2.5 py-2 rounded-md text-left text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                        className={`w-full px-2.5 py-2 rounded-md text-left text-[15px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                           isActive
                             ? 'bg-[#F6C545] text-[#111111] font-semibold'
                             : 'hover:bg-[#111111]/6 dark:hover:bg-[#FFFFFF]/8 text-[#111111] dark:text-[#FFFFFF]'
@@ -717,7 +717,7 @@ export const MapPage: React.FC<MapPageProps> = ({
                   onClick={() => onOpenSettlementDetail(selectedSettlement.id)}
                   className="mt-auto pt-3 w-full py-2.5 rounded-lg bg-[#111111] text-[#FFFFFF] dark:bg-[#F6C545] dark:text-[#111111] text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                 >
-                  Повна сторінка міста у «Географії»
+                  Повна сторінка міста в «Географії»
                 </button>
               </div>
                 </motion.div>

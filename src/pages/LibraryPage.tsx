@@ -13,10 +13,15 @@ import { Book, LibraryFilters, LiteraryData } from '../types';
 import { BookCover } from '../components/EditorialVisuals';
 import {
   UKRAINIAN_ALPHABET,
+  bookHasAnyGenre,
+  bookHasGenre,
   buildGoogleIsbnSearchUrl,
+  capitalizeGenre,
   compareUk,
   defaultLibraryFilters,
+  getUniqueGenres,
   isInLetterRange,
+  parseBookGenres,
 } from '../utils/helpers';
 import { AdminEntityMode } from '../components/Modals';
 
@@ -48,10 +53,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
     setPage(1);
   }, [appliedFilters]);
 
-  const genres = useMemo(
-    () => Array.from(new Set(data.books.map((b) => b.genre))).sort(compareUk),
-    [data.books]
-  );
+  const genres = useMemo(() => getUniqueGenres(data.books), [data.books]);
 
   const sortedAuthors = useMemo(
     () => [...data.authors].sort((a, b) => compareUk(a.lastName, b.lastName)),
@@ -77,11 +79,11 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
       list = list.filter((b) => b.year >= from && b.year <= to);
     }
 
-    // Genre filter
+    // Genre filter (comma-separated, case-insensitive)
     if (f.genreMode === 'single' && f.selectedGenre) {
-      list = list.filter((b) => b.genre === f.selectedGenre);
+      list = list.filter((b) => bookHasGenre(b, f.selectedGenre));
     } else if (f.genreMode === 'multi' && f.selectedGenres.length > 0) {
-      list = list.filter((b) => f.selectedGenres.includes(b.genre));
+      list = list.filter((b) => bookHasAnyGenre(b, f.selectedGenres));
     }
 
     // Publisher filter (from clickable Book Detail link)
@@ -198,7 +200,14 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
             {appliedFilters.yearMode === 'exact' && appliedFilters.exactYear && (
               <span>Рік видання: {appliedFilters.exactYear}</span>
             )}
-            {appliedFilters.selectedGenre && <span>Жанр: {appliedFilters.selectedGenre}</span>}
+            {appliedFilters.selectedGenre && (
+              <span>Жанр: {capitalizeGenre(appliedFilters.selectedGenre)}</span>
+            )}
+            {appliedFilters.selectedGenres.length > 0 && (
+              <span>
+                Жанри: {appliedFilters.selectedGenres.map(capitalizeGenre).join(', ')}
+              </span>
+            )}
             <button
               type="button"
               onClick={handleReset}
@@ -661,13 +670,20 @@ export const BookDetailPage: React.FC<BookDetailPageProps> = ({
             </DetailRow>
 
             <DetailRow label="Жанр">
-              <button
-                type="button"
-                onClick={() => onFilterByGenre(book.genre)}
-                className="font-semibold underline decoration-[#F6C545] underline-offset-4 hover:text-[#b8890b] dark:hover:text-[#F6C545] cursor-pointer"
-              >
-                {book.genre}
-              </button>
+              <div className="flex flex-wrap items-center gap-y-1">
+                {parseBookGenres(book.genre).map((g, i) => (
+                  <React.Fragment key={`${g}-${i}`}>
+                    {i > 0 && <span className="mr-1.5 text-[#111111]/60 dark:text-[#FFFFFF]/60">,</span>}
+                    <button
+                      type="button"
+                      onClick={() => onFilterByGenre(g)}
+                      className="font-semibold underline decoration-[#F6C545] underline-offset-4 hover:text-[#b8890b] dark:hover:text-[#F6C545] cursor-pointer"
+                    >
+                      {g}
+                    </button>
+                  </React.Fragment>
+                ))}
+              </div>
             </DetailRow>
 
             <DetailRow label="ISBN книги">

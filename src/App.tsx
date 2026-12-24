@@ -16,6 +16,7 @@ import {
 } from './types';
 import { INITIAL_LITERARY_DATA } from './data/initialData';
 import {
+  capitalizeGenre,
   defaultLibraryFilters,
   detectCurrentSeason,
   safeLoadFromStorage,
@@ -46,7 +47,7 @@ type DetailReturnEntry =
   | { page: 'settlement-detail'; settlementId: string; name: string };
 
 const STORAGE_KEYS = {
-  data: 'litmapa_data_v8',
+  data: 'litmapa_data_v9',
   submissions: 'litmapa_submissions_v1',
   theme: 'litmapa_theme_v1',
   season: 'litmapa_season_v1',
@@ -301,7 +302,7 @@ export default function App() {
     setLibraryFilters({
       ...defaultLibraryFilters(),
       genreMode: 'single',
-      selectedGenre: genre,
+      selectedGenre: capitalizeGenre(genre),
     });
     navigateTo('library');
   };
@@ -588,7 +589,7 @@ export default function App() {
       <button
         type="button"
         onClick={() => setFeedbackModal({ open: true, kind: 'problem' })}
-        className="group fixed bottom-14 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#111111]/20 dark:border-[#FFFFFF]/20 bg-[#111111] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#111111] text-xs font-semibold shadow-lg hover:bg-[#F6C545] hover:text-[#111111] dark:hover:bg-[#F6C545] dark:hover:text-[#111111] hover:border-[#F6C545] transition-all cursor-pointer"
+        className="group fixed bottom-[84px] right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#111111]/20 dark:border-[#FFFFFF]/20 bg-[#111111] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#111111] text-xs font-semibold shadow-lg hover:bg-[#F6C545] hover:text-[#111111] dark:hover:bg-[#F6C545] dark:hover:text-[#111111] hover:border-[#F6C545] transition-all cursor-pointer"
       >
         <AlertTriangle className="w-3.5 h-3.5 text-[#F6C545] group-hover:text-[#111111]" />
         <span>Повідомити про проблему</span>
@@ -601,7 +602,7 @@ export default function App() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-28 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#111111] text-[#FFFFFF] dark:bg-[#F6C545] dark:text-[#111111] text-sm font-medium shadow-xl"
+            className="fixed bottom-[136px] left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#111111] text-[#FFFFFF] dark:bg-[#F6C545] dark:text-[#111111] text-sm font-medium shadow-xl"
           >
             <Check className="w-4 h-4 text-[#F6C545] dark:text-[#111111]" />
             <span>{toast}</span>
