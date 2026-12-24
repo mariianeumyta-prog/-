@@ -268,7 +268,7 @@ export const GeographyPage: React.FC<GeographyPageProps> = ({
 
               {/* Алфавіт */}
               <div className="space-y-2">
-                <h3 className="text-sm font-bold">Порядок за алфавітом</h3>
+                <h3 className="text-sm font-bold">В алфавітному порядку</h3>
                 <div className="flex flex-col gap-1.5 text-sm">
                   <label className="inline-flex items-center gap-2 cursor-pointer">
                     <input

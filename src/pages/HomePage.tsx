@@ -4,6 +4,7 @@ import { Search, ArrowRight } from 'lucide-react';
 import ukraineMap from '@svg-maps/ukraine';
 import { LiteraryData, PageId } from '../types';
 import { BookCover } from '../components/EditorialVisuals';
+import { pluralUk } from '../utils/helpers';
 
 interface HomePageProps {
   data: LiteraryData;
@@ -220,7 +221,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="mt-4 pt-3 border-t border-[#111111]/10 dark:border-[#FFFFFF]/10 flex items-center justify-between gap-4">
                 <div className="text-xs text-[#111111]/65 dark:text-[#FFFFFF]/65 font-mono-num">
-                  {data.settlements.length} міст · {data.books.length} книг · {data.locations.length} локацій
+                  {data.settlements.length} {pluralUk(data.settlements.length, 'місто', 'міста', 'міст')} · {data.books.length} {pluralUk(data.books.length, 'книга', 'книги', 'книг')} · {data.locations.length} {pluralUk(data.locations.length, 'локація', 'локації', 'локацій')}
                 </div>
                 <button
                   type="button"
@@ -268,7 +269,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               <h2 className="font-display text-2xl font-bold">Інтерактивна карта</h2>
               <p className="text-sm text-[#111111]/72 dark:text-[#FFFFFF]/72 leading-relaxed">
-                Оберіть населений пункт на карті областей, щоб побачити всіх пов’язаних із ним
+                Оберіть населений пункт на карті областей, щоби побачити всіх пов’язаних із ним
                 авторів, книги та літературні локації в зручній бічній панелі.
               </p>
               <button
@@ -310,7 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h2 className="font-display text-2xl font-bold">Бібліотека творів</h2>
               <p className="text-sm text-[#111111]/72 dark:text-[#FFFFFF]/72 leading-relaxed">
                 Фільтруйте книги за алфавітом, роками видання, жанрами та авторами. Кожна
-                картка відкриває повну сторінку твору з активними посиланнями та ISBN.
+                картка відкриває повну сторінку твору з активними покликаннями та ISBN.
               </p>
               <button
                 type="button"
@@ -323,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#F6C545] text-[#111111] dark:text-[#FFFFFF] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-[#F6C545] text-[#111111] flex items-center justify-center">
                 <svg
                   viewBox="0 0 24 24"
                   className="w-5 h-5"
@@ -334,7 +335,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     cx="12"
                     cy="12"
                     r="9.5"
-                    className="fill-[#FFFFFF] dark:fill-[#111111] stroke-current"
+                    className="fill-[#FFFFFF] stroke-current"
                     strokeWidth="1.9"
                   />
                   <g transform="rotate(45 12 12)">

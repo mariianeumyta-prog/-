@@ -47,7 +47,7 @@ type DetailReturnEntry =
   | { page: 'settlement-detail'; settlementId: string; name: string };
 
 const STORAGE_KEYS = {
-  data: 'litmapa_data_v9',
+  data: 'litmapa_data_v10',
   submissions: 'litmapa_submissions_v1',
   theme: 'litmapa_theme_v1',
   season: 'litmapa_season_v1',
@@ -390,7 +390,7 @@ export default function App() {
     }
     try {
       await navigator.clipboard.writeText(url);
-      showToast('Посилання на сайт скопійовано.');
+      showToast('Покликання на сайт скопійовано.');
     } catch {
       showToast('Скопіюйте адресу сторінки з адресного рядка браузера.');
     }

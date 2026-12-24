@@ -242,9 +242,9 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
                 </button>
               </div>
 
-              {/* 1. Порядок за алфавітом */}
+              {/* 1. В алфавітному порядку */}
               <div className="space-y-2">
-                <h3 className="text-sm font-bold">Порядок за алфавітом</h3>
+                <h3 className="text-sm font-bold">В алфавітному порядку</h3>
                 <div className="flex flex-col gap-1.5 text-sm">
                   <label className="inline-flex items-center gap-2 cursor-pointer">
                     <input

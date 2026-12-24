@@ -45,6 +45,15 @@ const formatTitleWithSyllables = (title: string): string => {
       result = result.split(word).join(hyphenated);
     }
   }
+  // Keep "Книга 1" / "Книга 2" / "Книга 3" together on the same line
+  result = result.replace(/(Книга)\s+(\d+)/gi, '$1\u00A0$2');
+  // Keep "№" glued to the following number/token
+  result = result.replace(/№\s+/g, '№\u00A0');
+  // Prevent lone single-letter prepositions/conjunctions at the end of a line
+  result = result.replace(
+    /(^|[\s«„(])([увійзаояУВІЙЗАОЯ])\s+/g,
+    '$1$2\u00A0'
+  );
   return result;
 };
 
@@ -113,9 +122,7 @@ export const BookCover: React.FC<BookCoverProps> = ({
       <div className="relative z-10 flex flex-col gap-1 shrink-0">
         <span
           style={{ color: palette.sub }}
-          className={`font-sans tracking-wide leading-tight ${
-            size === 'detail' ? 'text-[18px] font-medium' : 'text-[18px] font-medium'
-          }`}
+          className="font-sans tracking-wide leading-tight text-[18px] font-medium"
         >
           {authorName}
         </span>
@@ -125,10 +132,15 @@ export const BookCover: React.FC<BookCoverProps> = ({
         />
       </div>
 
-      {/* Main title — kept cleanly above the geometric illustration */}
-      <div className="relative z-10 pt-3 pb-3 shrink-0">
+      {/* Main title — positioned between author and illustration, closer to the illustration */}
+      <div className="relative z-10 flex-1 flex flex-col justify-end pt-3 pb-2.5">
         <h3
-          style={{ hyphens: 'manual', overflowWrap: 'normal', wordBreak: 'normal' }}
+          style={{
+            hyphens: 'manual',
+            overflowWrap: 'normal',
+            wordBreak: 'normal',
+            textWrap: 'balance',
+          }}
           className={`font-display font-bold leading-[1.08] tracking-tight ${
             size === 'detail'
               ? title.length > 20
@@ -144,7 +156,11 @@ export const BookCover: React.FC<BookCoverProps> = ({
       </div>
 
       {/* Geometric editorial motif layer — normal flow below title so text never overlaps */}
-      <div className="relative flex-1 min-h-[60px] flex items-end overflow-hidden my-1">
+      <div
+        className={`relative shrink-0 flex items-end overflow-hidden my-1 ${
+          size === 'detail' ? 'h-[34%]' : 'h-[33%]'
+        }`}
+      >
         <svg
           viewBox="0 0 200 135"
           preserveAspectRatio="xMidYMax meet"

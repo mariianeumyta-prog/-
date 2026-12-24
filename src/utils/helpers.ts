@@ -10,6 +10,15 @@ export const UKRAINIAN_ALPHABET = [
 export const compareUk = (a: string, b: string): number =>
   a.localeCompare(b, 'uk', { sensitivity: 'base' });
 
+export const pluralUk = (n: number, one: string, few: string, many: string): string => {
+  const abs = Math.abs(n) % 100;
+  const mod10 = abs % 10;
+  if (abs > 10 && abs < 20) return many;
+  if (mod10 > 1 && mod10 < 5) return few;
+  if (mod10 === 1) return one;
+  return many;
+};
+
 export const parseBookGenres = (genreString: string): string[] =>
   genreString
     .split(',')
